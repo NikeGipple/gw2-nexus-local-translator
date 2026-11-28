@@ -658,7 +658,7 @@
     "Branded Raptor": "Raptor dei Marchiati",
     "Branded Ravager": "Saccheggiatore dei Marchiati",
     "Branded Remaining": "Marchiati rimanenti",
-    "Branded Rifts' Chest": "Cassa delle faglie marchiate",
+    "Branded Rifts' Chest": "Cassa dei Rift marchiati",
     "Branded Rock Dog": "Cane delle rocce dei Marchiati",
     "Branded Roller Beetle": "Roller Beetle dei Marchiati",
     "Branded Seed": "Seme marchiato",
@@ -24913,7 +24913,10 @@
     "centurion": "\"Centurion\" (a charr military rank, also said to the player character) is \"Centurione\", also for a woman, with a capital letter when it is a title: \"Benvenuto, Centurione.\".",
     "advocate": "\"Advocate\" (the title the human player character receives from Queen Jennah, \"Advocate of the Crown\") is \"Emissario\" (for a woman \"Emissaria\"): \"Non preoccuparti, Emissario.\", \"Emissario della Corona\". Never \"Avvocato\".",
     "shinies": "Skritt call the treasures they collect \"shinies\": translate it \"luccichini\" (one \"luccichino\"), never \"oggetti luccicanti\" or \"brillanti\".",
-    "mother": "Sylvari call the Pale Tree \"Mother\" or \"Mother Tree\": translate \"Madre\" (capital M) and \"Albero Madre\", never \"mamma\". Any other mother is \"madre\", never \"mamma\"."
+    "mother": "Sylvari call the Pale Tree \"Mother\" or \"Mother Tree\": translate \"Madre\" (capital M) and \"Albero Madre\", never \"mamma\". Any other mother is \"madre\", never \"mamma\".",
+    "renegade": "\"Renegade\" has two meanings. The Revenant elite specialization \"Renegade\" (skills, traits, professions) stays in English. A member of the Renegades, the charr rebels of Bangar Ruinbringer, is \"Rinnegato\" (plural \"Rinnegati\", for a woman \"Rinnegata\"): \"Sei fortunato a non essere un Rinnegato.\"",
+    "rift": "\"Rift\" (the magical rifts of the Mists and of the Kryptis, also as a common noun in dialogue) stays in English: masculine, invariable in the plural, lowercase when the English is lowercase (\"close the rift\" = \"chiudi il rift\", \"the rifts\" = \"i rift\"), capitalized in names (\"Rift Hunters\" = \"Cacciatori di Rift\", \"Mist Rift\" = \"Rift delle Nebbie\", \"Tribulation Rift\" = \"Rift della Tribolazione\"). Never \"squarcio\", \"faglia\", \"fenditura\", \"spaccatura\" or \"varco\".",
+    "rifts": "\"Rift\" (the magical rifts of the Mists and of the Kryptis, also as a common noun in dialogue) stays in English: masculine, invariable in the plural, lowercase when the English is lowercase (\"close the rift\" = \"chiudi il rift\", \"the rifts\" = \"i rift\"), capitalized in names (\"Rift Hunters\" = \"Cacciatori di Rift\", \"Mist Rift\" = \"Rift delle Nebbie\", \"Tribulation Rift\" = \"Rift della Tribolazione\"). Never \"squarcio\", \"faglia\", \"fenditura\", \"spaccatura\" or \"varco\"."
   },
   "any_case": [
     "Aquabreather",
