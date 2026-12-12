@@ -56,7 +56,7 @@ from patch_db import (CachePatch, PieceUpdater, SHOW_MODES, has_table, key_tag, 
 import editor  # noqa: E402
 import map_upload  # noqa: E402
 
-VERSION = "0.12.0"       # version of the release: raise it at every new zip (shown in the log)
+VERSION = "0.12.1"       # version of the release: raise it at every new zip (shown in the log)
 PROTOCOL = 2              # Text Translator v0.2.0 (texts carry the hash of the English)
 SOURCE_LANG = 0          # English: the game must be set to English
 RESULT_VERSION = 1       # raise it to make the addon ask again for every cached text
@@ -333,7 +333,7 @@ class Stats:
         self.since = time.monotonic()
         self.cpu_since = time.process_time()
         self.base = self._totals()
-        self.counts = {"patch": 0, "cache": 0, "model": 0, "empty": 0}
+        self.counts = {"patch": 0, "cache": 0, "model": 0, "empty": 0, "garbled": 0}
         self.stale = 0  # patch entries not used because their English text changed
         self.waits: list[float] = []
         self.queue_max = 0
@@ -491,6 +491,11 @@ class Dispatcher:
                     if not text.strip() or TRIVIAL_RE.fullmatch(text.strip()):
                         self.stats.counts["empty"] += 1
                         out.append((key, src_hash, text, text))
+                        continue
+                    if lt.GARBLED_RE.search(text):
+                        # undecoded game data: the game shows nothing, an answer would show the
+                        # raw text. Never answered (the protocol allows it: the addon just waits)
+                        self.stats.counts["garbled"] += 1
                         continue
                     off = self.ids.failed or self.patch.ids_failed()
                     s = None if off else self.patch.valid_suggestion(
@@ -806,6 +811,8 @@ def main() -> int:
                             args.cache_db)
     holder["d"] = dispatcher
     patch.sender = dispatcher.push  # patch texts the game must change are sent at once
+    if keymap:  # to find the rows of undecoded game data in cache.db (CachePatch.apply)
+        patch.keymap_path = keymap.path
     if contrib and keymap:  # contributors: their suggestions count, and the correction page is on
         patch.map_path, patch.suggestion_of = keymap.path, keymap.suggestion
         log.info("contributor %s: suggestions on", contrib.author)

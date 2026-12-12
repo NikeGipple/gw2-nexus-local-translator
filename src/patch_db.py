@@ -33,7 +33,8 @@ asks the module for it again. So:
   changed and was not redone: never used, never sent.
 
 The module writes into cache.db only to remove rows ('drop' keys, automatic texts that left the
-patch, a failed string IDs check): the game shows that change at the next start.
+patch, translations of undecoded game data, a failed string IDs check): the game shows that change
+at the next start.
 
 Suggestions of a contributor (map_<lang>.db, see lt_server.SUGGESTIONS_SCHEMA) take the place of
 the patch while valid: apply sends them instead of the patch text and never removes their rows,
@@ -210,6 +211,10 @@ class CachePatch:
         # function(key) -> its last suggestion; set by the module, None: no suggestions
         self.map_path: Path | None = None
         self.suggestion_of = None
+        # map_<lang>.db of every player (key -> English seen), only to find the rows of undecoded
+        # game data in cache.db (apply); set by the module whenever the map is on. Separate from
+        # map_path, which also turns the suggestions on (2026-12-12)
+        self.keymap_path: Path | None = None
         self.lock = threading.RLock()             # one writer at a time: update, apply, withdraw
         self.rlock = threading.Lock()             # the reading connection (answers)
         self._stale_lock = threading.Lock()
@@ -574,6 +579,36 @@ class CachePatch:
                         "JOIN main.translations t ON t.cache_key = ? AND t.id = pt.key "
                         f"WHERE pt.kind = {KIND_DROP} AND pt.key NOT IN (SELECT key FROM p.dropped)"
                         + restrict.format("pt"), (ck,))
+                if keys is None:
+                    # undecoded game data (2026-12-12): the game shows nothing for it, but cache.db
+                    # may hold a model translation made before the filters ("g/l"ad[/l, k/l[/l]")
+                    # or the raw text sent back by modules up to 0.12.0. The game never sends
+                    # such a text, so the addon shows the saved row without asking. Removed at
+                    # every start: rows whose text has control characters; keys the local map
+                    # knows with such an English text (unless the patch translates them: decoded
+                    # since); rows without the hash of the English (src_hash 0, written before
+                    # Text Translator v0.2.0) of keys the local map does not know: their English
+                    # was never seen. A real text among them is just asked for again.
+                    con.create_function("lt_garbled", 1,
+                                        lambda s: 1 if s and lt.GARBLED_RE.search(s) else 0,
+                                        deterministic=True)
+                    con.execute("INSERT OR IGNORE INTO temp.r SELECT id FROM main.translations "
+                                "WHERE cache_key = ? AND lt_garbled(text)", (ck,))
+                    km = self.keymap_path or self.map_path
+                    if km and km.is_file():
+                        con.execute("ATTACH DATABASE ? AS km", (str(km),))  # only read
+                    if con.execute("SELECT 1 FROM pragma_database_list WHERE name = 'km'").fetchone() \
+                            and con.execute("SELECT 1 FROM km.sqlite_master WHERE name = 'texts'"
+                                            ).fetchone():
+                        con.execute(
+                            "INSERT OR IGNORE INTO temp.r SELECT t.id FROM main.translations t "
+                            "JOIN km.texts x ON x.key = t.id WHERE t.cache_key = ? AND lt_garbled(x.en) "
+                            "AND NOT EXISTS (SELECT 1 FROM p.patch pt WHERE pt.key = t.id "
+                            f"AND pt.kind IN ({KIND_REVIEWED}, {KIND_AUTO}))", (ck,))
+                        con.execute(
+                            "INSERT OR IGNORE INTO temp.r SELECT t.id FROM main.translations t "
+                            "WHERE t.cache_key = ? AND t.src_hash = 0 "
+                            "AND NOT EXISTS (SELECT 1 FROM km.texts x WHERE x.key = t.id)", (ck,))
                 if self._has_suggestions(con):
                     # a valid suggestion takes the place of the patch: its text is the one the game
                     # must show, and its row is never removed
