@@ -34858,7 +34858,9 @@
     "Winding Kant": "Winding Kant",
     "Woken by Peace": "Woken by Peace",
     "Wry Lichen": "Wry Lichen",
-    "Southward Claw": "Southward Claw"
+    "Southward Claw": "Southward Claw",
+    "Brazier": "Braciere",
+    "Braziers": "Bracieri"
   },
   "feminine": {
     "Allievo": "Allieva",
@@ -35064,6 +35066,8 @@
     "Weaponsmith",
     "Wurm",
     "League",
-    "Leagues"
+    "Leagues",
+    "Brazier",
+    "Braziers"
   ]
 }
