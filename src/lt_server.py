@@ -534,6 +534,9 @@ class Glossary:
         self.terms: list[tuple[str, str]] = []
         self.term_map: dict[str, str] = {}
         self.patterns: list[tuple[re.Pattern, str]] = []
+        self._pattern_parts: list[tuple[re.Pattern, str, str]] = []  # (regex, traduzione, testo prima di {X})
+        self._by_post: dict[str, list[int]] = {}  # testo dopo {X} -> pattern (indici in _pattern_parts)
+        self._post_lens: list[int] = []
         self.version = 0
         self.fingerprint = ""  # identifies the glossary content (see fingerprint_of)
         self.feminine: dict[str, str] = {}  # role name -> feminine, lower case keys (see feminine())
@@ -580,7 +583,7 @@ class Glossary:
                 continue
             rx = re.escape(k).replace(re.escape("{X}"), f"(?P<X>{self.WORDS})")
             try:
-                compiled.append((re.compile(rx), v))
+                compiled.append((re.compile(rx), v, *k.split("{X}")))
             except re.error as exc:
                 problems.append(f"pattern {k!r}: {exc}")
         self.exact = {str(k): str(v) for k, v in exact.items()}
@@ -609,7 +612,16 @@ class Glossary:
         # longest first, so "Lion's Arch Keep" wins over "Lion's Arch"
         self.terms = sorted(terms.items(), key=lambda kv: -len(kv[0]))
         self.term_map = dict(terms)  # a term that is a whole line (lookup)
-        self.patterns = sorted(compiled, key=lambda p: -len(p[0].pattern))
+        compiled.sort(key=lambda p: -len(p[0].pattern))
+        self.patterns = [(rx, v) for rx, v, _, _ in compiled]
+        # indice per il testo fisso dopo {X}: una riga prova solo i pattern che finiscono come lei e
+        # iniziano con il testo fisso prima di {X}, nello stesso ordine (prima ogni riga provava
+        # tutte le ~470 regex: piu' di un minuto a ogni scelta 5)
+        self._pattern_parts = [(rx, v, pre) for rx, v, pre, _ in compiled]
+        self._by_post: dict[str, list[int]] = {}
+        for i, (_, _, _, post) in enumerate(compiled):
+            self._by_post.setdefault(post, []).append(i)
+        self._post_lens = sorted({len(p) for p in self._by_post})
         self.feminine = {str(k).strip().lower(): str(v).strip() for k, v in fem.items()
                          if str(k).strip() and str(v).strip()}
         advice = data.get("advice", {})
@@ -701,7 +713,15 @@ class Glossary:
         term = self.term_map.get(core)
         if term is not None:
             return pre + term + post, True
-        for rx, repl in self.patterns:
+        n, cand = len(core), []
+        for size in self._post_lens:
+            if size > n:
+                break
+            cand += self._by_post.get(core[n - size:], ())
+        for i in sorted(cand):
+            rx, repl, pre_x = self._pattern_parts[i]
+            if not core.startswith(pre_x):
+                continue
             m = rx.fullmatch(core)
             if m:
                 return pre + repl.replace("{X}", m.group("X")) + post, False
@@ -2035,7 +2055,7 @@ def name_line(line: str) -> bool:
 def build_auto(map_path: Path, patch_path: Path, glossary: Glossary, translations: dict[str, str],
                translate_lines, label: str = "traduzione", batch: int = 0,
                reject=None, report: list | None = None,
-               reviewed: set[str] | None = None, finish=None) -> tuple[int, int, int]:
+               reviewed: set[str] | None = None, finish=None, avvio=None) -> tuple[int, int, int]:
     """Rebuild the 'auto' section by translating again the English text of every known string
     (map) with the current glossary.
 
@@ -2057,6 +2077,9 @@ def build_auto(map_path: Path, patch_path: Path, glossary: Glossary, translation
     finish           optional function(key, English, text) -> text, called on the finished text of
                      every row before it goes into 'auto' (e.g. the gender marks of
                      tools/genere_lingue.py); None = the text as it is
+    avvio            optional function(lines to translate) -> object with add(n), used instead of the
+                     default console line ("N frasi note" + Progress); tools/patch_llm.py uses it for
+                     its own progress line (scelta 5, dal 2026-12-11)
 
     Returns (rows in auto, rows skipped, lines translated now).
     """
@@ -2086,10 +2109,13 @@ def build_auto(map_path: Path, patch_path: Path, glossary: Glossary, translation
                      if line not in translations and g.lookup(line) is None
                      and Engine._needs_translation(line)})
     log.info("build-auto: %d strings, %d lines to translate", len(english), len(needed))
-    if sys.stdout:
-        print(f"  {len(english)} frasi note, {len(needed)} righe da tradurre "
-              f"(le altre sono gia' pronte)", flush=True)
-    progress = Progress(len(needed), label)
+    if avvio is not None:
+        progress = avvio(needed)
+    else:
+        if sys.stdout:
+            print(f"  {len(english)} frasi note, {len(needed)} righe da tradurre "
+                  f"(le altre sono gia' pronte)", flush=True)
+        progress = Progress(len(needed), label)
     done = 0
     step = batch or Engine.BATCH
     for i in range(0, len(needed), step):
