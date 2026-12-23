@@ -221,8 +221,8 @@ def masculine(text: str) -> str:
 # 2026-10-10, also after a plural marker: Cittadino[pl:"Cittadini"][f:"Cittadina"]).
 # English feminine markers copied by the models ([f:"Goddess"]) are always removed.
 EN_FEM_RE = re.compile(r'\[f:"[^"]*"\]')
-NAME_STOP = {"di", "del", "dello", "della", "dell", "dei", "degli", "delle", "da", "dal", "dalla",
-             "dai", "in", "nel", "nella", "a", "al", "alla", "ai", "con", "su", "per", "tra", "fra",
+NAME_STOP = {"di", "del", "dello", "della", "dell", "dei", "degli", "delle", "da", "dal", "dallo", "dalla",
+             "dai", "in", "nel", "nello", "nella", "a", "al", "allo", "alla", "ai", "con", "su", "sullo", "per", "tra", "fra",
              "e", "o"}
 NAME_WORD_RE = re.compile(r"([^\W\d_][\w'’-]*)((?:\[pl:\"[^\"]*\"\])?)")
 
