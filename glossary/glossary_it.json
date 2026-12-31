@@ -10839,7 +10839,7 @@
     "Immune to Blind • Stuns • Inflicts Bleeding • Summons Dredge": "Immune alla Blindness • Stun • Infligge Bleeding • Evoca Dredge",
     "Immune to Blind • Throws Bombs": "Immune alla Blindness • Lancia bombe",
     "Immune to Blind • Tunnels • Bleeds": "Immune alla Blindness • Scava tunnel • Infligge Bleeding",
-    "Immune to Burning • Summons Imps": "Immune al Burning • Evoca diavoletti",
+    "Immune to Burning • Summons Imps": "Immune al Burning • Evoca Imp",
     "Immune to Damage • Confuses": "Immune ai danni • Infligge Confusion",
     "Immune to Poison • Stuns • Causes Vulnerability • Knockdown": "Immune al Poison • Stun • Infligge Vulnerability • Knockdown",
     "Imp Lord": "Signore degli Imp",
@@ -27068,7 +27068,7 @@
     "Fear not, Commander. I shall protect you.": "Non temere, Comandante. Ti proteggerò io.",
     "Fear of the King": "Paura del Re",
     "Fear not the dark; it thrives within us all.": "Non temere il buio; prospera dentro tutti noi.",
-    "\"Fear the Metal Legion\"": "\"Temete la Metal Legion\"",
+    "\"Fear the Metal Legion\"": "\"Temete la Legione di Metallo\"",
     "<c=@flavor>\"Fear is your enemy, not I.\"—Jormag</c>": "<c=@flavor>\"La paura è il tuo nemico, non io.\"—Jormag</c>",
     "Achievement Eligibility: Fear Not This Knight": "Requisiti per l'ottenimento: Non temere questo cavaliere",
     "Fear Not the Awakened": "Non temere i Risvegliati",
@@ -27123,7 +27123,12 @@
     "Siege Might III": "Siege Might III",
     "Siege Might IV": "Siege Might IV",
     "Siege Might V": "Siege Might V",
-    "Hoelbrak: Might and Main": "Hoelbrak: Might and Main"
+    "Hoelbrak: Might and Main": "Hoelbrak: Might and Main",
+    "Metal Legion Guitar": "Chitarra della Legione di Metallo",
+    "Track[pl:\"Copies of Track\"] 3: Metal Legion: Fear the Metal Legion": "Traccia[pl:\"Tracce\"] 3: Legione di Metallo: Temete la Legione di Metallo",
+    "Ectoplasm-Infused Vision Crystal": "Vision Crystal infuso di ectoplasma",
+    "Imp[s]": "Imp",
+    "Help Researcher Suki examine imps near Rocklair.": "Aiuta la Ricercatrice Suki a esaminare gli imp vicino a Rocklair."
   },
   "patterns": {
     "+{X}%% Boon Duration": "+{X}%% Boon Duration",
@@ -27918,7 +27923,7 @@
     "Glint": "Glint",
     "Great Destroyer": "Grande Distruttore",
     "Grenth": "Grenth",
-    "Human Gods": "Human Gods",
+    "Human Gods": "Dei Umani",
     "Joko": "Joko",
     "Jormag": "Jormag",
     "Kormir": "Kormir",
@@ -27940,7 +27945,7 @@
     "Primordus": "Primordus",
     "Ritualist": "Ritualist",
     "Shadow of the Mad King": "Shadow of the Mad King",
-    "Six Gods": "Six Gods",
+    "Six Gods": "Sei Dei",
     "Sohothin": "Sohothin",
     "Soo-Won": "Soo-Won",
     "Spirit of the Wild": "Spirito della Natura",
@@ -29924,7 +29929,6 @@
     "Merciful Intervention": "Merciful Intervention",
     "Mercy Shot": "Mercy Shot",
     "Mesmer": "Mesmer",
-    "Metal Legion Guitar": "Metal Legion Guitar",
     "Mighty Blow": "Mighty Blow",
     "Mighty Roar": "Mighty Roar",
     "Mighty Throw": "Mighty Throw",
@@ -30875,7 +30879,7 @@
     "Black Lion Chest": "Black Lion Chest",
     "Black Lion Key": "Black Lion Key",
     "Black Lion Trading Company": "Black Lion Trading Company",
-    "Ectoplasm": "Ectoplasm",
+    "Ectoplasm": "Ectoplasma",
     "Fractal Relic": "Fractal Relic",
     "Gem Store": "Gem Store",
     "Karma": "Karma",
@@ -36398,7 +36402,12 @@
     "Build and Equipment Expansion Package": "Pacchetto di espansione per build ed equipaggiamento",
     "Build and Equipment Template Bundle": "Pacchetto di modelli di build ed equipaggiamento",
     "ArenaNet Staff": "Lo staff di ArenaNet",
-    "Windcaller Kieldia": "Invocatrice del vento Kieldia"
+    "Windcaller Kieldia": "Invocatrice del vento Kieldia",
+    "six gods": "Sei Dei",
+    "human gods": "Dei Umani",
+    "Metal Legion": "Legione di Metallo",
+    "Imp": "Imp",
+    "Imps": "Imp"
   },
   "feminine": {
     "Addetto": "Addetta",
@@ -36617,6 +36626,8 @@
     "League",
     "Leagues",
     "Brazier",
-    "Braziers"
+    "Braziers",
+    "Imp",
+    "Imps"
   ]
 }
